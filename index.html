@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DN Wayne Events – Discover, Connect, Engage</title>
+  <meta name="description" content="Discover upcoming events, workshops, conferences, and community activities in Wayne County." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CUSTOM VARIABLES
+    ============================================================ */
+    :root {
+      --navy: #003B6F;
+      --navy-light: #004a8a;
+      --navy-dark: #002a4f;
+      --orange: #F7941D;
+      --orange-dark: #e0850a;
+      --orange-light: #fef3e0;
+      --gray-light: #F5F7FA;
+      --gray: #e5e7eb;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.1);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .bg-navy { background-color: var(--navy); }
+    .bg-navy-light { background-color: var(--navy-light); }
+    .bg-navy-dark { background-color: var(--navy-dark); }
+    .text-navy { color: var(--navy); }
+    .text-orange { color: var(--orange); }
+    .bg-orange { background-color: var(--orange); }
+    .bg-orange-dark { background-color: var(--orange-dark); }
+    .bg-orange-light { background-color: var(--orange-light); }
+    .hover-bg-orange:hover { background-color: var(--orange); }
+    .hover-text-orange:hover { color: var(--orange); }
+    .border-orange { border-color: var(--orange); }
+    .shadow-orange { box-shadow: 0 4px 20px rgba(247, 148, 29, 0.3); }
+    .hover-shadow-orange:hover { box-shadow: 0 8px 30px rgba(247, 148, 29, 0.35); }
+    .bg-gray-light { background-color: var(--gray-light); }
+    .rounded-2xl { border-radius: var(--radius); }
+    .rounded-xl { border-radius: var(--radius-sm); }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    .animate-slideInDown {
+      animation: slideInDown 0.5s ease-out forwards;
+    }
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    .delay-100 { animation-delay: 0.1s; opacity: 0; }
+    .delay-200 { animation-delay: 0.2s; opacity: 0; }
+    .delay-300 { animation-delay: 0.3s; opacity: 0; }
+    .delay-400 { animation-delay: 0.4s; opacity: 0; }
+    .delay-500 { animation-delay: 0.5s; opacity: 0; }
+
+    /* ============================================================
+       SCROLL ANIMATIONS
+    ============================================================ */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .scroll-animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       HEADER & NAVIGATION
+    ============================================================ */
+    .top-header {
+      background: var(--navy-dark);
+      color: white;
+      font-size: 0.8rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .top-header a {
+      color: rgba(255, 255, 255, 0.7);
+      transition: var(--transition);
+    }
+    .top-header a:hover {
+      color: var(--orange);
+    }
+
+    .logo img{
+      width: 120px;
+      height: 80px;
+    }
+
+    #mainHeader {
+      transition: all 0.3s ease;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      
+      padding-right: 70px;
+    }
+    #mainHeader.scrolled {
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Desktop Dropdown */
+    .dropdown-group {
+      position: relative;
+    }
+    .dropdown-group .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: white;
+      min-width: 220px;
+      padding: 12px 0;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      z-index: 50;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .dropdown-group:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 8px 20px;
+      color: #4a4a4a;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .dropdown-menu a:hover {
+      background: var(--gray-light);
+      color: var(--orange);
+    }
+    .dropdown-menu a i {
+      width: 20px;
+      color: var(--orange);
+    }
+    .dropdown-indicator {
+      font-size: 0.6rem;
+      margin-left: 4px;
+      transition: var(--transition);
+    }
+    .dropdown-group:hover .dropdown-indicator {
+      transform: rotate(180deg);
+    }
+
+    /* Mega Dropdown */
+    .mega-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 49;
+      padding: 24px 32px;
+      border-top: 3px solid var(--orange);
+    }
+    .dropdown-group:hover .mega-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .mega-dropdown .col-title {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .mega-dropdown a {
+      display: block;
+      padding: 6px 0;
+      color: #4a4a4a;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .mega-dropdown a:hover {
+      color: var(--orange);
+      padding-left: 8px;
+    }
+
+    /* Mobile Menu */
+    #mobileMenu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    #mobileMenu.open {
+      max-height: 2000px;
+    }
+    #mobileMenu .mobile-dropdown {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    #mobileMenu .mobile-dropdown.open {
+      max-height: 500px;
+    }
+
+    /* ============================================================
+       SWIPER CUSTOMIZATION
+    ============================================================ */
+    .swiper-pagination-custom .swiper-pagination-bullet {
+      width: 44px;
+      height: 6px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.4);
+      opacity: 1;
+      transition: all 0.3s ease;
+    }
+    .swiper-pagination-custom .swiper-pagination-bullet-active {
+      background: var(--orange);
+      width: 56px;
+    }
+    .swiper-button-prev-custom,
+    .swiper-button-next-custom {
+      width: 48px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+     
+      color: white;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .swiper-button-prev-custom:hover,
+    .swiper-button-next-custom:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+    }
+
+    /* ============================================================
+       EVENT CARDS (for carousel – stacked) - KEPT FOR POTENTIAL FUTURE USE
+    ============================================================ */
+    .event-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #f0f0f0;
+    }
+    .event-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--orange);
+    }
+    .event-card .event-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .event-card .event-image .category-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: white;
+      background: var(--orange);
+    }
+    .event-card .event-image .attendee-count {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 4px 12px;
+      border-radius: 40px;
+      color: white;
+      font-size: 0.75rem;
+    }
+    .event-card .event-body {
+      padding: 20px;
+    }
+    .event-card .event-body .event-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .event-card .event-body .event-meta {
+      font-size: 0.85rem;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .event-card .event-body .event-meta i {
+      color: var(--orange);
+      width: 16px;
+    }
+    .event-card .event-body .event-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .event-card .event-body .event-tags span {
+      background: var(--gray-light);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #666;
+    }
+    .event-card .event-body .event-status {
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .event-status.open { background: #d4edda; color: #155724; }
+    .event-status.closing { background: #fff3cd; color: #856404; }
+    .event-status.sold-out { background: #f8d7da; color: #721c24; }
+
+    /* ============================================================
+       UPCOMING EVENTS – FLEX ROW CARDS (side‑by‑side)
+    ============================================================ */
+    .event-card-row {
+      display: flex;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #f0f0f0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+    }
+    .event-card-row:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--orange);
+    }
+    .event-card-row .event-image {
+      flex: 0 0 40%;
+      min-height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .event-card-row .event-image .category-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: white;
+      background: var(--orange);
+    }
+    .event-card-row .event-image .attendee-count {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 4px 12px;
+      border-radius: 40px;
+      color: white;
+      font-size: 0.75rem;
+    }
+    .event-card-row .event-body {
+      flex: 1;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .event-card-row .event-body .event-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .event-card-row .event-body .event-meta {
+      font-size: 0.85rem;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .event-card-row .event-body .event-meta i {
+      color: var(--orange);
+      width: 16px;
+    }
+    .event-card-row .event-body .event-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .event-card-row .event-body .event-tags span {
+      background: var(--gray-light);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #666;
+    }
+    .event-card-row .event-body .event-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .event-card-row .event-body .event-status {
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       ADVANCED SEARCH BANNER
+    ============================================================ */
+    .advanced-search-banner {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: var(--radius);
+      padding: 32px 40px;
+      box-shadow: var(--shadow);
+      margin-top: -30px;
+      position: relative;
+      z-index: 10;
+    }
+    @media (max-width: 768px) {
+      .advanced-search-banner {
+        padding: 24px 20px;
+        margin-top: -20px;
+        margin-left: 12px;
+        margin-right: 12px;
+      }
+    }
+    .filter-chip {
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+      background: white;
+      color: #4a4a4a;
+      border: 1px solid #e5e7eb;
+      cursor: pointer;
+    }
+    .filter-chip:hover,
+    .filter-chip.active {
+      background: var(--orange);
+      color: white;
+      border-color: var(--orange);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .desktop-nav { display: none; }
+      .mobile-toggle { display: flex; }
+    }
+    @media (min-width: 1025px) {
+      .mobile-toggle { display: none; }
+      .desktop-nav { display: flex; }
+    }
+
+    /* For upcoming event row cards – stack on mobile */
+    @media (max-width: 768px) {
+      .event-card-row {
+        flex-direction: column;
+      }
+      .event-card-row .event-image {
+        flex: 0 0 200px;
+        min-height: 180px;
+      }
+      .event-card-row .event-body {
+        padding: 16px 20px;
+      }
+    }
+
+    /* Focus styles for accessibility */
+    .focus-ring:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 2px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--gray-light);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--orange);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--orange-dark);
+    }
+
+    /* ============================================================
+       EVENT MODAL
+    ============================================================ */
+    #eventModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #eventModal.active {
+      display: flex;
+    }
+    .event-modal-content {
+      background: white;
+      max-width: 700px;
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideInDown 0.3s ease-out;
+    }
+    .event-modal-content .modal-image {
+      height: 250px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================ -->
+  <!-- TOP HEADER (Contact Info Bar) -->
+  <!-- ============================================================ -->
+  <div class="top-header hidden md:block">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-6">
+          <a href="tel:5551234567"><i class="fas fa-phone-alt mr-2 text-orange"></i> (555) 123-4567</a>
+        
+          
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- HEADER & NAVIGATION – Active button set to "Home" -->
+  <!-- ============================================================ -->
+  <header id="mainHeader" class="sticky top-0 z-50 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2 group" aria-label="DN Wayne Home">
+          <div class="logo">
+            <img src="images\DNWCD logo.png">
+           
+          </div>
+          <div>
+           
+            
+          </div>
+        </a>
+
+        <!-- Desktop Navigation – "Home" is active, "Contact" has dropdown -->
+        <nav class="desktop-nav items-center space-x-1" aria-label="Main navigation">
+          <a href="#" class="text-navy hover:text-orange px-3 py-2 text-sm font-medium transition-colors border-b-2 border-orange">Home</a>
+          <a href="#upcoming-events" class="text-navy hover:text-orange px-3 py-2 text-sm font-medium transition-colors">Events</a>
+          
+          <div class="dropdown-group">
+            <button class="text-navy hover:text-orange px-3 py-2 text-sm font-medium transition-colors inline-flex items-center">
+              About <i class="fas fa-chevron-down dropdown-indicator ml-1 text-[10px]"></i>
+            </button>
+            <div class="dropdown-menu">
+              <a href="#"><i class="fas fa-users mr-2"></i>Who We Are</a>
+              <a href="#"><i class="fas fa-bullseye mr-2"></i>Mission & Vision</a>
+              <a href="#"><i class="fas fa-user-tie mr-2"></i>Leadership</a>
+              <a href="#"><i class="fas fa-file-alt mr-2"></i>Annual Reports</a>
+            </div>
+          </div>
+
+          <div class="dropdown-group">
+            <button class="text-navy hover:text-orange px-3 py-2 text-sm font-medium transition-colors inline-flex items-center">
+              Programs <i class="fas fa-chevron-down dropdown-indicator ml-1 text-[10px]"></i>
+            </button>
+            <div class="dropdown-menu">
+              <a href="#"><i class="fas fa-child mr-2"></i>Youth Programs</a>
+              <a href="#"><i class="fas fa-community mr-2"></i>Community Programs</a>
+              <a href="#"><i class="fas fa-graduation-cap mr-2"></i>Educational Programs</a>
+              <a href="#"><i class="fas fa-heartbeat mr-2"></i>Wellness Programs</a>
+            </div>
+          </div>
+
+          <div class="dropdown-group">
+            <button class="text-navy hover:text-orange px-3 py-2 text-sm font-medium transition-colors inline-flex items-center">
+              Resources <i class="fas fa-chevron-down dropdown-indicator ml-1 text-[10px]"></i>
+            </button>
+            <div class="dropdown-menu">
+              <a href="#"><i class="fas fa-folder-open mr-2"></i>Resource Directory</a>
+              <a href="#"><i class="fas fa-book mr-2"></i>Publications</a>
+              <a href="#"><i class="fas fa-file-alt mr-2"></i>Forms</a>
+              <a href="#"><i class="fas fa-question-circle mr-2"></i>FAQ</a>
+            </div>
+          </div>
+
+          <div class="dropdown-group">
+            <button class="text-navy hover:text-orange px-3 py-2 text-sm font-medium transition-colors inline-flex items-center">
+              Get Involved <i class="fas fa-chevron-down dropdown-indicator ml-1 text-[10px]"></i>
+            </button>
+            <div class="dropdown-menu">
+              <a href="#"><i class="fas fa-heart mr-2 text-orange"></i>Donate</a>
+              <a href="#"><i class="fas fa-hand-holding-heart mr-2"></i>Volunteer</a>
+              <a href="#"><i class="fas fa-handshake mr-2"></i>Partnerships</a>
+              <a href="#"><i class="fas fa-award mr-2"></i>Sponsorship</a>
+            </div>
+          </div>
+
+          <!-- Contact Dropdown -->
+          <div class="dropdown-group">
+            <button class="text-navy hover:text-orange px-3 py-2 text-sm font-medium transition-colors inline-flex items-center">
+              Contact <i class="fas fa-chevron-down dropdown-indicator ml-1 text-[10px]"></i>
+            </button>
+            <div class="dropdown-menu">
+              <a href="#"><i class="fas fa-envelope mr-2"></i>Contact Us</a>
+              <a href="#"><i class="fas fa-users mr-2"></i>Staff Directory</a>
+              <a href="#"><i class="fas fa-briefcase mr-2"></i>Careers</a>
+              <a href="#"><i class="fas fa-newspaper mr-2"></i>Media Inquiries</a>
+              <a href="#"><i class="fas fa-comment mr-2"></i>Feedback</a>
+            </div>
+          </div>
+        </nav>
+
+    
+          
+          <!-- Mobile Menu Toggle -->
+          <button id="menuToggle" class="mobile-toggle text-navy hover:text-orange transition-colors" aria-label="Toggle menu" aria-expanded="false">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== MOBILE MENU – "Home" is active, "Contact" has dropdown ===== -->
+      <div id="mobileMenu" class="lg:hidden border-t border-gray-100">
+        <div class="py-4 space-y-1">
+          <a href="#" class="block text-orange font-semibold px-4 py-2 text-sm">Home</a>
+          <a href="#upcoming-events" class="block text-navy hover:text-orange px-4 py-2 text-sm font-medium">Events</a>
+          
+          <div class="mobile-dropdown-group">
+            <button class="mobile-dropdown-toggle w-full flex items-center justify-between text-navy hover:text-orange px-4 py-2 text-sm font-medium">
+              About <i class="fas fa-chevron-down text-xs"></i>
+            </button>
+            <div class="mobile-dropdown pl-4">
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Who We Are</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Mission & Vision</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Leadership</a>
+            </div>
+          </div>
+
+          <div class="mobile-dropdown-group">
+            <button class="mobile-dropdown-toggle w-full flex items-center justify-between text-navy hover:text-orange px-4 py-2 text-sm font-medium">
+              Programs <i class="fas fa-chevron-down text-xs"></i>
+            </button>
+            <div class="mobile-dropdown pl-4">
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Youth Programs</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Community Programs</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Educational Programs</a>
+            </div>
+          </div>
+
+          <div class="mobile-dropdown-group">
+            <button class="mobile-dropdown-toggle w-full flex items-center justify-between text-navy hover:text-orange px-4 py-2 text-sm font-medium">
+              Resources <i class="fas fa-chevron-down text-xs"></i>
+            </button>
+            <div class="mobile-dropdown pl-4">
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Resource Directory</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Publications</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">FAQ</a>
+            </div>
+          </div>
+
+          <div class="mobile-dropdown-group">
+            <button class="mobile-dropdown-toggle w-full flex items-center justify-between text-navy hover:text-orange px-4 py-2 text-sm font-medium">
+              Get Involved <i class="fas fa-chevron-down text-xs"></i>
+            </button>
+            <div class="mobile-dropdown pl-4">
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Donate</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Volunteer</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Partnerships</a>
+            </div>
+          </div>
+
+          <!-- Contact Mobile Dropdown -->
+          <div class="mobile-dropdown-group">
+            <button class="mobile-dropdown-toggle w-full flex items-center justify-between text-navy hover:text-orange px-4 py-2 text-sm font-medium">
+              Contact <i class="fas fa-chevron-down text-xs"></i>
+            </button>
+            <div class="mobile-dropdown pl-4">
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Contact Us</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Staff Directory</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Careers</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Media Inquiries</a>
+              <a href="#" class="block text-gray-600 hover:text-orange py-1.5 text-sm">Feedback</a>
+            </div>
+          </div>
+          
+          <div class="px-4 pt-4 border-t border-gray-100">
+            <button class="w-full bg-orange hover:bg-orange-dark text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300">
+              <i class="fas fa-ticket-alt mr-2"></i>Get Tickets
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- HERO SLIDER -->
+  <!-- ============================================================ -->
+  <section class="relative h-[70vh] min-h-[500px] max-h-screen" aria-label="Hero slider">
+    <div class="swiper heroSwiper w-full h-full">
+      <div class="swiper-wrapper">
+        
+        <!-- Slide 1 -->
+        <div class="swiper-slide">
+          <div class="w-full h-full bg-cover bg-center relative" style="background-image: url('images/ChatGPT Image Jun 27, 2026, 10_25_52 AM.png');">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+            <div class="relative h-full flex items-center">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="max-w-3xl">
+                 
+                  <div class="flex flex-wrap gap-4 animate-fadeInUp delay-300">
+                   
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide">
+          <div class="w-full h-full bg-cover bg-center relative" style="background-image: url('images/ChatGPT Image Jun 27, 2026, 08_20_14 PM (1) - Copy.png');">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+            <div class="relative h-full flex items-center">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                
+                 
+              
+           
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide">
+          <div class="w-full h-full bg-cover bg-center relative" style="background-image: url('images/Tent-Backdrop.png');">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+            <div class="relative h-full flex items-center">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="max-w-3xl">
+                  
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Navigation -->
+      <div class="swiper-button-prev-custom absolute left-4 top-1/2 transform -translate-y-1/2 z-20 hidden sm:flex">
+        <i class="fas fa-chevron-left text-xl"></i>
+      </div>
+      <div class="swiper-button-next-custom absolute right-4 top-1/2 transform -translate-y-1/2 z-20 hidden sm:flex">
+        <i class="fas fa-chevron-right text-xl"></i>
+      </div>
+
+      <!-- Pagination -->
+      <div class="swiper-pagination-custom absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ADVANCED EVENT SEARCH BANNER -->
+  <!-- ============================================================ -->
+  <section id="search" class="relative z-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto -mt-8 md:-mt-12">
+    <div class="advanced-search-banner">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold text-navy">Find Your Next Event</h2>
+        <p class="text-gray-600 mt-1">Search through hundreds of community events, workshops, and activities</p>
+      </div>
+
+      <!-- Advanced Search Form -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+        <div>
+          <label class="sr-only">Search events</label>
+          <div class="relative">
+            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            <input type="text" placeholder="Search by event name..." class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-orange transition-colors bg-white text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="sr-only">Organizer</label>
+          <input type="text" placeholder="Search by organizer..." class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-orange transition-colors bg-white text-sm" />
+        </div>
+        <div>
+          <label class="sr-only">Category</label>
+          <select class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-orange transition-colors bg-white text-sm appearance-none">
+            <option value="">All Categories</option>
+            <option>Conferences</option>
+            <option>Workshops</option>
+            <option>Fundraisers</option>
+            <option>Training</option>
+            <option>Community Events</option>
+            <option>Educational Events</option>
+            <option>Virtual Events</option>
+          </select>
+        </div>
+        <div>
+          <label class="sr-only">Location</label>
+          <input type="text" placeholder="Enter location..." class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-orange transition-colors bg-white text-sm" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <div>
+          <label class="sr-only">Date Range</label>
+          <input type="date" placeholder="Start date" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-orange transition-colors bg-white text-sm" />
+        </div>
+        <div>
+          <label class="sr-only">End date</label>
+          <input type="date" placeholder="End date" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-orange transition-colors bg-white text-sm" />
+        </div>
+        <div>
+          <label class="sr-only">Event type</label>
+          <select class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:border-orange transition-colors bg-white text-sm appearance-none">
+            <option value="">All Types</option>
+            <option>In-Person</option>
+            <option>Virtual</option>
+            <option>Hybrid</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Filter Chips -->
+      <div class="flex flex-wrap gap-2 mb-4">
+        <span class="text-sm text-gray-500 font-medium mr-2 hidden sm:inline">Quick filters:</span>
+        <button class="filter-chip active">Today</button>
+        <button class="filter-chip">Tomorrow</button>
+        <button class="filter-chip">This Week</button>
+        <button class="filter-chip">This Weekend</button>
+        <button class="filter-chip">This Month</button>
+        <button class="filter-chip">Free Events</button>
+        <button class="filter-chip">Paid Events</button>
+        <button class="filter-chip">Online Events</button>
+        <button class="filter-chip">Community Events</button>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button class="flex-1 bg-orange hover:bg-orange-dark text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-orange">
+          <i class="fas fa-search mr-2"></i>Search Events
+        </button>
+        <button class="px-6 py-3 border border-gray-200 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
+          <i class="fas fa-sliders-h mr-2"></i>Advanced Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- UPCOMING EVENTS GRID – SIDE‑BY‑SIDE FLEX ROW CARDS -->
+  <!-- ============================================================ -->
+  <section id="upcoming-events" class="py-16 bg-gray-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <span class="inline-block bg-orange/10 text-orange font-semibold px-4 py-1 rounded-full text-sm mb-2">
+            <i class="fas fa-clock mr-2"></i>Upcoming
+          </span>
+          <h2 class="text-3xl md:text-4xl font-bold text-navy">All Upcoming Events</h2>
+        </div>
+        <a href="#" class="text-orange font-semibold hover:text-orange-dark transition-colors inline-flex items-center">
+          View All <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Event Card Row 1 -->
+        <div class="event-card-row scroll-animate">
+          <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+            <span class="category-badge">Community</span>
+            <span class="attendee-count"><i class="fas fa-users mr-1"></i> 124 attending</span>
+          </div>
+          <div class="event-body">
+            <div>
+              <h3 class="event-title">Gleaners Food Distribution</h3>
+              <p>Disability Network Wayne County Detroit, partners with Gleaners Food Bank to distributes free, nutritious food to seniors and people with disabilities. We giveaway food across Detroit, Wayne County like fresh produce, lean proteins, dairy, and pantry staples to neighbors facing hunger.></p>
+              <div class="event-meta"><i class="fas fa-calendar-alt"></i>27th March 2026</div>
+              <div class="event-meta"><i class="fas fa-clock"></i> 10:00 AM - 4:00 PM</div>
+              <div class="event-meta"><i class="fas fa-map-marker-alt"></i> Wayne County Community Center</div>
+              <div class="event-tags">
+                <span>#Community</span>
+                <span>#Awareness</span>
+                <span>#Free</span>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="event-status open">Open</span>
+              <button class="bg-orange hover:bg-orange-dark text-white px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 transform hover:scale-105">
+                View Event
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card Row 2 -->
+        <div class="event-card-row scroll-animate delay-100">
+          <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+            <span class="category-badge" style="background: #3498db;">Workshop</span>
+            <span class="attendee-count"><i class="fas fa-users mr-1"></i> 56 attending</span>
+          </div>
+          <div class="event-body">
+            <div>
+              <h3 class="event-title">Free Caregivers Training Class</h3>
+             <p>Caregiver training classes offer essential skills for professional and family caregivers, covering topics like personal care, dementia, safety, and self-care, with options ranging from in-person workshops to online certifications. Training can lead to certifications (DCW) required for employment. Join us every Thursday at 6 pm.</p>
+              <div class="event-meta"><i class="fas fa-calendar-alt"></i> June 27th, 2026</div>
+              <div class="event-meta"><i class="fas fa-clock"></i> 9:00 AM - 12:00 PM</div>
+              <div class="event-meta"><i class="fas fa-map-marker-alt"></i> DN Wayne Office, Detroit</div>
+              <div class="event-tags">
+                <span>#Workshop</span>
+                <span>#Family</span>
+                <span>#Support</span>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="event-status closing">Closing</span>
+              <button class="bg-orange hover:bg-orange-dark text-white px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 transform hover:scale-105">
+                View Event
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card Row 3 -->
+        <div class="event-card-row scroll-animate delay-200">
+          <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+            <span class="category-badge" style="background: #2ecc71;">Training</span>
+            <span class="attendee-count"><i class="fas fa-users mr-1"></i> 89 attending</span>
+          </div>
+          <div class="event-body">
+            <div>
+              <h3 class="event-title">Enhance Fitness</h3>
+              <p>The Enhance Fitness program is a low-cost, evidence-based group exercise and falls prevention program designed specifically to improve the overall fitness and well-being of older adults.</p>
+              <div class="event-meta"><i class="fas fa-calendar-alt"></i>June 29th, 2026</div>
+              <div class="event-meta"><i class="fas fa-clock"></i> 9:00 AM - 3:00 PM</div>
+              <div class="event-meta"><i class="fas fa-map-marker-alt"></i> 7800 . Outer Drive, Detroit</div>
+              <div class="event-tags">
+                <span>#Career</span>
+                <span>#Employment</span>
+                <span>#Networking</span>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="event-status open">Open</span>
+              <button class="bg-orange hover:bg-orange-dark text-white px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 transform hover:scale-105">
+                View Event
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card Row 4 (extra for balance) -->
+        <div class="event-card-row scroll-animate delay-300">
+          <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c7f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+            <span class="category-badge" style="background: #9b59b6;">Educational</span>
+            <span class="attendee-count"><i class="fas fa-users mr-1"></i> 42 attending</span>
+          </div>
+          <div class="event-body">
+            <div>
+              <h3 class="event-title">Senior Creativity Network</h3>
+              <p>Beginner ceramic classes teach fundamental clay techniques like pinching, coiling, and slab building, introducing students to the potter's wheel, clay properties, and basic firing/glazing, focusing on hands-on creation of simple functional or decorative pieces like bowls, tiles, or dishes to build confidence and understanding before exploring more complex art.</p>
+              <div class="event-meta"><i class="fas fa-calendar-alt"></i> June 29, 2026</div>
+              <div class="event-meta"><i class="fas fa-clock"></i> 3:00 PM - 5:00 PM</div>
+              <div class="event-meta"><i class="fas fa-map-marker-alt"></i> 7800, Outer Drive, Detroit</div>
+              <div class="event-tags">
+                <span>#Youth</span>
+                <span>#Leadership</span>
+                <span>#Education</span>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="event-status open">Open</span>
+              <button class="bg-orange hover:bg-orange-dark text-white px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 transform hover:scale-105">
+                View Event
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- COMMUNITY STATISTICS -->
+  <!-- ============================================================ -->
+  <section class="py-20 bg-navy relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute inset-0" style="background-image: radial-gradient(circle at 20% 50%, #F7941D 0%, transparent 50%);"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-16">
+        <span class="inline-block bg-orange/20 text-orange font-semibold px-4 py-1 rounded-full text-sm mb-4">
+          <i class="fas fa-chart-line mr-2"></i>Community Impact
+        </span>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Community By The Numbers</h2>
+        <p class="text-lg text-white/80 max-w-3xl mx-auto">
+          Together we're making a difference in Wayne County through events, programs, and community engagement.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center text-white scroll-animate">
+          <div class="text-5xl md:text-6xl font-bold mb-2 counter-value" data-target="2847">0</div>
+          <div class="text-white/80">Community Members</div>
+        </div>
+        <div class="text-center text-white scroll-animate delay-100">
+          <div class="text-5xl md:text-6xl font-bold mb-2 counter-value" data-target="156">0</div>
+          <div class="text-white/80">Events Hosted</div>
+        </div>
+        <div class="text-center text-white scroll-animate delay-200">
+          <div class="text-5xl md:text-6xl font-bold mb-2 counter-value" data-target="48">0</div>
+          <div class="text-white/80">Active Organizers</div>
+        </div>
+        <div class="text-center text-white scroll-animate delay-300">
+          <div class="text-5xl md:text-6xl font-bold mb-2 counter-value" data-target="25">0</div>
+          <div class="text-white/80">Years of Service</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- UPCOMING EVENTS GRID – SIDE‑BY‑SIDE FLEX ROW CARDS -->
+  <!-- ============================================================ -->
+  <section id="upcoming-events" class="py-16 bg-gray-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <span class="inline-block bg-orange/10 text-orange font-semibold px-4 py-1 rounded-full text-sm mb-2">
+            <i class="fas fa-clock mr-2"></i>Upcoming
+          </span>
+          <h2 class="text-3xl md:text-4xl font-bold text-navy">All Upcoming Events</h2>
+        </div>
+        <a href="#" class="text-orange font-semibold hover:text-orange-dark transition-colors inline-flex items-center">
+          View All <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Event Card Row 1 -->
+        <div class="event-card-row scroll-animate">
+          <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+            <span class="category-badge">Community</span>
+            <span class="attendee-count"><i class="fas fa-users mr-1"></i> 124 attending</span>
+          </div>
+          <div class="event-body">
+            <div>
+              <h3 class="event-title">Vacine Clinic</h3>
+              <p>Vaccination programs are organized initiatives aimed at administering vaccines to populations to prevent the spread of infectious diseases. These programs are critical for achieving herd immunity, reducing disease incidence, and ultimately protecting public health on a large scale.</p>
+              <div class="event-meta"><i class="fas fa-calendar-alt"></i>30th June 2026</div>
+              <div class="event-meta"><i class="fas fa-clock"></i> 10:00 AM - 2:00 PM</div>
+              <div class="event-meta"><i class="fas fa-map-marker-alt"></i>7800 Outer Drive, Detroit </div>
+              <div class="event-tags">
+                <span>#Community</span>
+                <span>#Awareness</span>
+                <span>#Free</span>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="event-status open">Open</span>
+              <button class="bg-orange hover:bg-orange-dark text-white px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 transform hover:scale-105">
+                View Event
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Card Row 2 -->
+        <div class="event-card-row scroll-animate delay-100">
+          <div class="event-image" style="background-image: url('https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+            <span class="category-badge" style="background: #3498db;">Workshop</span>
+            <span class="attendee-count"><i class="fas fa-users mr-1"></i> 56 attending</span>
+          </div>
+          <div class="event-body">
+            <div>
+              <h3 class="event-title">Sewing Class</h3>
+             <p>A Complete Sewing Program — Learn sewing step by step with clear lessons made for complete beginners. No experience needed. Follow simple instructions and build confidence fast. Fast Learning. Time-limited Offer.</p>
+              <div class="event-meta"><i class="fas fa-calendar-alt"></i> June 30th, 2026</div>
+              <div class="event-meta"><i class="fas fa-clock"></i> 9:00 AM - 12:00 PM</div>
+              <div class="event-meta"><i class="fas fa-map-marker-alt"></i>in Person</div>
+              <div class="event-tags">
+                <span>#Workshop</span>
+                <span>#Family</span>
+                <span>#Support</span>
+              </div>
+            </div>
+            <div class="event-footer">
+              <span class="event-status closing">Closing</span>
+              <button class="bg-orange hover:bg-orange-dark text-white px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 transform hover:scale-105">
+                View Event
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER – UPDATED TO PURE BLACK -->
+  <!-- ============================================================ -->
+  <footer class="bg-black text-white pt-20 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        
+        <div>
+          <div class="flex items-center space-x-2 mb-0">
+           
+              
+           
+            <span class="font-bold text-3xl italic font-size-24 mb-0">Disability<span class="text-orange font-italic">Network</span></span>
+          </div>
+          <p class="text-white/70 text-bold mb-3">
+           WAYNE COUNTY DETROIT
+          </p>
+         <i class="fas fa-map-marker-alt"></i> 7800 W. Outer Dr. LL01 – Lower Level Detroit, MI 48235<br>
+         <br><i class="fas fa-phone-alt"></i> Phone: (313) 923‑1655<br>
+Fax: (313) 923‑1404<br>
+<br>
+         <p><i class="fa-solid fa-envelope"></i> info@disabilitynetwork.org</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-white/50 hover:text-orange transition-colors"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white/50 hover:text-orange transition-colors"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="text-white/50 hover:text-orange transition-colors"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white/50 hover:text-orange transition-colors"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-lg mb-4">CITIES & AREAS WE PROVIDE SERVICES</h4>
+          <ul class="space-y-2">
+            <li><a href="#upcoming-events" class="text-white/70 hover:text-orange transition-colors text-sm">Allen Park</a></li>
+            <li><a href="#search" class="text-white/70 hover:text-orange transition-colors text-sm">Belleville</a></li>
+            <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Brownstown</a></li>
+            <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Canton</a></li>
+            <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Dearborn</a></li>
+                <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Dearborn Height</a></li>
+                     <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Detroit (HQ)</a></li>
+                          <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Ecorse
+</a></li>
+                               <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Flat Rock</a></li>
+                                   <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Garden City</a></li>
+                                        <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Gibraltar</a></li>  
+                                        <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Grosse Isle</a></li>  
+          </ul>
+        </div>
+
+        <div>
+         
+          <ul class="space-y-2">
+            <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Grosse Pointe</a></li>
+            <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Hamtramck</a></li>
+            <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Harper Woods</a></li>
+            <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Highland Park</a></li>
+            <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Huron Township</a></li>
+             <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Lincoln Park</a></li>
+             <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Livonia</a></li>
+             <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Melvindale</a></li>
+             <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">New Boston</a></li>
+                 <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Northville</a></li>
+                  <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Plymouth</a></li>
+                   <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Redford</a></li>
+                    <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">River Rouge</a></li>
+                     <li><a href="#" class="text-white/70 hover:text-orange transition-colors text-sm">Rockwood</a></li>
+                    
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-lg mb-4"></h4>
+          <div class="space-y-3">
+            <div class="flex items-center text-white/70 text-sm">
+             
+              <span class="ml-3">Romulus</span>
+            </div>
+            <div class="flex items-center text-white/70 text-sm">
+            
+              <span class="ml-3">Southgate</span>
+            </div>
+            <div class="flex items-center text-white/70 text-sm">
+             
+              <span class="ml-3">Sumpter Township</span>
+            </div>
+
+            <div class="flex items-center text-white/70 text-sm">
+             
+              <span class="ml-3">Taylor</span>
+            </div>
+            <div class="flex items-center text-white/70 text-sm">
+             
+              <span class="ml-3">Trenton</span>
+            </div>
+            <div class="flex items-center text-white/70 text-sm">
+             
+              <span class="ml-3">Van Buren Township</span>
+            </div>
+           <div class="flex items-center text-white/70 text-sm">
+             
+              <span class="ml-3">Wayne</span>
+            </div> 
+            <div class="flex items-center text-white/70 text-sm">
+             
+              <span class="ml-3">Westland</span>
+            </div> 
+
+            <div class="flex items-center text-white/70 text-sm">
+             
+              <span class="ml-3">Woodhaven</span>
+            </div> 
+             <div class="flex items-center text-white/70 text-sm">
+             
+              <span class="ml-3">Wyandotte</span>
+            </div> 
+
+          </div>
+         
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="text-white/60 text-sm">
+            © 2026 DN Wayne. All rights reserved.
+          </div>
+          <div class="text-white/40 text-xs mt-2 md:mt-0">
+            Accessibility | Privacy Policy | Terms of Service
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- SCRIPTS -->
+  <!-- ============================================================ -->
+
+  <!-- Swiper.js -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    // ============================================================
+    // 1. HEADER SCROLL EFFECT
+    // ============================================================
+    const mainHeader = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      mainHeader.classList.toggle('scrolled', window.pageYOffset > 20);
+    });
+
+    // ============================================================
+    // 2. MOBILE MENU
+    // ============================================================
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.querySelector('i').className = isOpen ? 'fas fa-times text-2xl' : 'fas fa-bars text-2xl';
+    });
+
+    document.querySelectorAll('.mobile-dropdown-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dropdown = btn.nextElementSibling;
+        dropdown.classList.toggle('open');
+        btn.querySelector('i').classList.toggle('rotate-180');
+      });
+    });
+
+    // ============================================================
+    // 3. HERO SLIDER
+    // ============================================================
+    const heroSwiper = new Swiper('.heroSwiper', {
+      slidesPerView: 1,
+      loop: true,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      pagination: {
+        el: '.swiper-pagination-custom',
+        clickable: true,
+        bulletClass: 'swiper-pagination-bullet',
+        bulletActiveClass: 'swiper-pagination-bullet-active',
+      },
+      navigation: {
+        nextEl: '.swiper-button-next-custom',
+        prevEl: '.swiper-button-prev-custom',
+      },
+    });
+
+    // ============================================================
+    // 4. SCROLL ANIMATIONS
+    // ============================================================
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.scroll-animate').forEach(el => scrollObserver.observe(el));
+
+    // ============================================================
+    // 5. COUNTER ANIMATION
+    // ============================================================
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = parseInt(entry.target.dataset.target);
+          const element = entry.target;
+          let current = 0;
+          const increment = target / 60;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) { current = target; clearInterval(timer); }
+            element.textContent = Math.floor(current).toLocaleString();
+          }, 25);
+          counterObserver.unobserve(element);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter-value').forEach(el => counterObserver.observe(el));
+
+    // ============================================================
+    // 6. FILTER CHIPS
+    // ============================================================
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // ============================================================
+    // 7. NEWSLETTER FORM
+    // ============================================================
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = this.querySelector('input[type="email"]').value;
+      alert(`Thank you for subscribing! We'll send event updates to ${email}`);
+      this.reset();
+    });
+
+    // ============================================================
+    // 8. SMOOTH SCROLL
+    // ============================================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    console.log('🚀 DN Wayne Events website loaded successfully!');
+    console.log('📅 Discover, Connect, Engage - Find your next event today!');
+  </script>
+
+</body>
+</html>
